@@ -1,0 +1,6 @@
+Flask
+Werkzeug
+Pillow
+numpy
+tensorflow
+protobuf

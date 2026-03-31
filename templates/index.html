@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detector | Cyberpunk Interface</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Load some cool icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1>SYS.DEEPFAKE.DETECT</h1>
+        <div class="subtitle">NEURAL NETWORK IMAGE AUTHENTICATION</div>
+    </header>
+
+    <main class="container">
+        <!-- Input Panel -->
+        <section class="panel input-panel">
+            <h2 class="panel-title">[ DATA_INPUT_PROTOCOL ]</h2>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <i class="fas fa-microchip upload-icon"></i>
+                    <h3>INITIALIZE UPLOAD SEQUENCE</h3>
+                    <p style="margin-top: 10px; color: #888; font-size: 0.9rem;">DRAG & DROP OR DIRECT OVERRIDE (CLICK)
+                    </p>
+                </div>
+                <input type="file" id="fileInput" accept="image/*">
+
+                <div class="preview-container" id="previewContainer">
+                    <img id="imagePreview" class="image-preview" src="" alt="Preview">
+                    <button class="cyber-btn" onclick="document.getElementById('fileInput').click()"
+                        style="margin-top: 15px; font-size: 0.8rem; padding: 5px 15px;">OVERRIDE DATA</button>
+                </div>
+            </div>
+
+            <button class="cyber-btn analyze" id="analyzeBtn" disabled>
+                <i class="fas fa-radar"></i> EXECUTE ANALYSIS
+            </button>
+            <div class="loader" id="loader"></div>
+        </section>
+
+        <!-- Output Terminal -->
+        <section class="panel output-panel">
+            <h2 class="panel-title">[ SYS_DIAGNOSTICS ]</h2>
+
+            <div class="terminal">
+                <div class="terminal-header">
+                    <span>> TERMINAL_UPLINK_ESTABLISHED</span>
+                    <span>ENCRYPTION: AES-256</span>
+                </div>
+                <div class="terminal-content" id="terminalContent">
+                    <!-- Logs will appear here via JS -->
+                </div>
+
+                <div class="result-display" id="resultDisplay">
+                    <div id="resultText" class="result-text">AWAITING</div>
+                    <div class="confidence-bar">
+                        <div id="confidenceFill" class="confidence-fill"></div>
+                    </div>
+                    <div id="confidenceText" class="confidence-text">CONFIDENCE: --%</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
